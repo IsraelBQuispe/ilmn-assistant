@@ -1,0 +1,6 @@
+{
+  "name": "ILMN ASSISTANT",
+  "description": "Plataforma de inteligencia artificial y guía interactiva personalizada para arquitectura, rendimiento, resolución de errores y escalabilidad.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

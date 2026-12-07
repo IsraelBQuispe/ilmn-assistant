@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border-angle {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --bg-canvas: #FFFFFF;
+    --surface-solid: #FFFFFF;
+    --text-primary: #000000;
+    --text-secondary: #52525B;
+    --border-hairline: rgba(0, 0, 0, 0.12);
+  }
+
+  html.dark {
+    --bg-canvas: #000000;
+    --surface-solid: #000000;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A1A1AA;
+    --border-hairline: rgba(255, 255, 255, 0.1);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ==========================================================================
+   Strict 1.5px Perimeter-Only Animated Border (padding-box / border-box)
+   Solid #000000 in Dark Mode, Solid #FFFFFF in Light Mode
+   ========================================================================== */
+@layer components {
+  .conic-glow-btn,
+  .conic-glow-capsule,
+  .conic-glow-menu {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+      conic-gradient(
+        from var(--angle),
+        #00F0FF 0deg,
+        #FF007F 90deg,
+        #3B82F6 180deg,
+        #D946EF 270deg,
+        #00F0FF 360deg
+      ) border-box;
+    color: var(--text-primary);
+    box-shadow: none;
+    animation: rotate-border-angle 5.5s linear infinite;
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 160ms ease;
+  }
+
+  .conic-glow-btn:hover:not(:disabled),
+  .conic-glow-btn:focus-visible,
+  .conic-glow-btn:active,
+  .conic-glow-primary,
+  .conic-glow-active {
+    background:
+      linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+      conic-gradient(
+        from var(--angle),
+        #00F0FF 0deg,
+        #FF007F 90deg,
+        #3B82F6 180deg,
+        #D946EF 270deg,
+        #00F0FF 360deg
+      ) border-box;
+    color: var(--text-primary);
+    box-shadow: none;
+  }
+
+  .conic-glow-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conic-glow-btn,
+  .conic-glow-capsule,
+  .conic-glow-menu {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
